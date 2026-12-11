@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order zero, edgeless nonzero orders, isolated vertices and disconnected graphs are all included in the universal graph domain.",
+      "clause": "finite-simple-graphs",
+      "conclusion": "The universal graph domain in the Lean proposition is the one used by the conjecture on page nine and defined on page one.",
+      "definitions": "Transport along any vertex bijection to a finite index type preserves adjacency, integer labellings and their distinct edge values.",
+      "dependencies": "The finite index type and simple graph structure are Mathlib data. Vertex bijections preserve all the counts in this clause.",
+      "hypotheses": "Finiteness and simplicity are encoded by the vertex type and the graph structure. All graph orders and all simple adjacencies are allowed.",
+      "nonvacuity": "Every natural order has an edgeless simple graph and vertex numbering supplies an integer injection at each order.",
+      "quantifiers": "The source quantifies over every finite simple graph. Lean first ranges over all natural orders and then over every simple graph of that order.",
+      "scope_and_credit": "The graph class comes from Haslegrave’s opening definition and covers the domain of his separately stated upper inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty function is injective at order zero. Isolated vertices in larger graphs must still receive distinct integer labels.",
+      "clause": "injective-integer-labellings",
+      "conclusion": "The witness for the count of differences can depend on the sum labelling, as permitted by taking the two minima separately.",
+      "definitions": "Both labellings are functions from the full vertex set to the integers. Injectivity requires distinct labels for distinct vertices.",
+      "dependencies": "The clause uses ordinary integer functions and injectivity. It needs no imported labelling theorem or prior resolution.",
+      "hypotheses": "The universal sum labelling is guarded by injectivity. The existential difference labelling must satisfy the same condition.",
+      "nonvacuity": "Mapping each finite vertex to its index as an integer supplies an injective labelling, so the universal implication has admissible inputs.",
+      "quantifiers": "For every injection used to count edge sums, Lean requires the existence of an injection used to count the absolute edge differences.",
+      "scope_and_credit": "Haslegrave defines both indices using injective integer labellings. Lean states the quantifiers needed to compare their separate minima.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless graph contributes an empty sum set. Isolated vertices cannot supply an adjacent pair and add no sum value.",
+      "clause": "distinct-edge-sums",
+      "conclusion": "The right hand side counts each attained sum once, including when different edges or opposite endpoint orders give the same value.",
+      "definitions": "The source counts the different values of the edge sum map. Lean takes the cardinality of the corresponding set of integers.",
+      "dependencies": "Integer addition is commutative and the set is an image of a subset of a finite product of vertex types.",
+      "hypotheses": "The sum side uses the universally supplied integer labelling under its injectivity hypothesis and includes only adjacent pairs.",
+      "nonvacuity": "A finite vertex type yields finitely many adjacent ordered pairs, so the sum set is finite for every admissible labelling.",
+      "quantifiers": "An integer belongs to the sum set exactly when some pair of adjacent vertices has that integer as its endpoint sum.",
+      "scope_and_credit": "This is the edge sum map on page one of Haslegrave’s paper. That paper credits Harrington and Wong with introducing the sum index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no edges the set is empty, including at order zero. On any edge the injective labelling makes the magnitude positive.",
+      "clause": "distinct-absolute-edge-differences",
+      "conclusion": "The left hand side counts the distinct magnitudes attained on edges. Either orientation of the same edge gives the same magnitude.",
+      "definitions": "The natural absolute value of an integer difference is in bijection with its nonnegative integer absolute value in the source.",
+      "dependencies": "Mathlib integer absolute value as a natural number and ordinary set cardinality implement this edge count.",
+      "hypotheses": "The difference set uses the existential integer injection and restricts both endpoints to pairs joined by an edge.",
+      "nonvacuity": "The finite set of adjacent ordered pairs has finite image under the absolute difference map for every witness labelling.",
+      "quantifiers": "A natural number belongs to the difference set exactly when some adjacent pair realizes it as the absolute difference of its labels.",
+      "scope_and_credit": "The absolute difference map agrees with Haslegrave’s page one definition, which credits Harrington and coauthors with the difference index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the graph has no edges, every admissible labelling attains zero for either count and the same equivalence holds.",
+      "clause": "independent-minima",
+      "conclusion": "Given the index bound, choose a difference minimizer for every sum labelling. Conversely, apply Lean’s assertion to a sum minimizer and bound the difference minimum by the witness count.",
+      "definitions": "Each index is the least element of its own nonempty set of natural counts, so each least count is realized by an injection.",
+      "dependencies": "The equivalence uses finiteness, an integer injection, natural-number well-ordering and transitivity of the cardinality comparison.",
+      "hypotheses": "Finiteness makes both edge-value counts finite, and vertex numbering supplies admissible labellings for both minimizations.",
+      "nonvacuity": "The two sets of admissible counts each contain the count from a vertex numbering. Well-ordering gives an attained minimum in each set.",
+      "quantifiers": "Lean quantifies universally over admissible sum labellings and existentially over admissible difference labellings for the same graph.",
+      "scope_and_credit": "Haslegrave defines each minimum separately on page one. The witness comparison is an equivalent formulation of the same index inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Edgeless graphs give equality at zero. The universal bound also covers graphs with edges, whether connected or disconnected.",
+      "clause": "difference-index-upper-bound",
+      "conclusion": "The difference count is on the left of a weak inequality and the sum count on the right. The independent-minima equivalence yields the same direction at the level of the indices.",
+      "definitions": "The compared quantities are the least distinct absolute difference count and the least distinct sum count for the graph.",
+      "dependencies": "The comparison uses the two finite cardinalities and the independent-minima equivalence. The target imports Mathlib.",
+      "hypotheses": "The source makes the upper-bound assertion for all finite simple graphs under the definitions in the introduction.",
+      "nonvacuity": "The assertion compares genuine finite counts and applies to every admissible sum labelling, including one that attains its minimum.",
+      "quantifiers": "The comparison is required for every finite simple graph, with the sum and difference labellings quantified as in the preceding clauses.",
+      "scope_and_credit": "John Haslegrave states this separately as Conjecture Five dot Three. The upper inequality previously appeared in Harrington and coauthors’ two-sided conjecture as quoted by Haslegrave.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order-zero graph is represented by the empty finite vertex type and its unique edge set is empty.",
+      "clause": "edgeless-and-isolated-vertices",
+      "conclusion": "For edgeless graphs the inequality compares zero to zero. For disconnected graphs each count uses the edges of every component.",
+      "definitions": "A graph with no adjacencies gives two empty sets of attained edge values, whose cardinalities are both zero.",
+      "dependencies": "Both set comprehensions require adjacency, and set cardinality of the empty set is zero in Mathlib.",
+      "hypotheses": "The only global graph assumptions are finiteness and simplicity. The injectivity requirement continues to apply to isolated vertices.",
+      "nonvacuity": "The empty labelling works at order zero and vertex numbering works at positive orders, including in graphs with isolated vertices.",
+      "quantifiers": "The universal quantifier includes graphs of every natural order and every pattern of components and isolated vertices.",
+      "scope_and_credit": "These are consequences of Haslegrave’s all-graph formulation and his page one definitions, spelled out in the frozen assumptions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2c24d219715edd395a92dcc2d59f3b6a26efb838fff62172a5f8ad856fe07a27",
+  "repository": "lean4human/L4H-20261211-204723-2BDB-GraphDifferenceIndexAtMostSumIndex",
+  "reviewer_operation": "site-review-hQVbBfJHrOh7tQMtxggjs4ONVOlI6reXtLgEycmAV3I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the page one definitions of finite simple graph, injective integer labelling and the two separately minimized distinct edge-value counts, as well as the universal weak upper inequality in Conjecture Five dot Three on page nine. Arbitrary finite orders, disconnected graphs, isolated vertices and edgeless graphs are included. Independent minima exist and are attained, which gives both directions between the original index inequality and the quantified count formulation. The page-two quotation supplies credit for the earlier upper inequality, while the standalone target is anchored in Haslegrave’s page-nine conjecture.",
+  "source_digest": "969593ab02df92bbdd5aac8a7d66640320d805aae3de70ef6a32b5611a714e96",
+  "target_id": "proposition"
+}

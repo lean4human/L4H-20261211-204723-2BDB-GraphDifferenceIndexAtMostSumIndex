@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite simple graph $G$ and an injective labelling $f\\colon V(G)\\to\\mathbb{Z}$",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple graph $G$ and an injective labelling $f\\colon V(G)\\to\\mathbb{Z}$",
+      "id": "injective-integer-labellings",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) (f : Fin n → ℤ),\n    Function.Injective f →\n      ∃ g : Fin n → ℤ,\n        Function.Injective g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_G(f)=\\{f(u)+f(v)\\mid uv\\in E(G)\\},\\qquad",
+      "id": "distinct-edge-sums",
+      "lean_fragment": "Set.ncard {s : ℤ | ∃ u v : Fin n, G.Adj u v ∧ f u + f v = s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_G(f)=\\{\\lvert f(u)-f(v)\\rvert\\mid uv\\in E(G)\\}.",
+      "id": "distinct-absolute-edge-differences",
+      "lean_fragment": "Set.ncard {d : ℕ | ∃ u v : Fin n, G.Adj u v ∧ (g u - g v).natAbs = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum index $\\operatorname{sum}(G)$ is the minimum of $\\lvert S_G(f)\\rvert$ over all injective integer vertex labellings. The difference index $\\operatorname{dif}(G)$ is the minimum of $\\lvert D_G(f)\\rvert$ over all such labellings. The two minima are taken independently.",
+      "id": "independent-minima",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (f : Fin n → ℤ),\n    Function.Injective f →\n      ∃ g : Fin n → ℤ,\n        Function.Injective g ∧\n          Set.ncard {d : ℕ | ∃ u v : Fin n, G.Adj u v ∧ (g u - g v).natAbs = d} ≤\n            Set.ncard {s : ℤ | ∃ u v : Fin n, G.Adj u v ∧ f u + f v = s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture. For every finite simple graph $G$,\n$$\n\\operatorname{dif}(G)\\le \\operatorname{sum}(G).\n$$",
+      "id": "difference-index-upper-bound",
+      "lean_fragment": "Set.ncard {d : ℕ | ∃ u v : Fin n, G.Adj u v ∧ (g u - g v).natAbs = d} ≤\n            Set.ncard {s : ℤ | ∃ u v : Fin n, G.Adj u v ∧ f u + f v = s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph may be disconnected and may have isolated vertices. Both indices are zero for an edgeless graph, including the graph with no vertices.",
+      "id": "edgeless-and-isolated-vertices",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (f : Fin n → ℤ),\n    Function.Injective f →\n      ∃ g : Fin n → ℤ,\n        Function.Injective g ∧\n          Set.ncard {d : ℕ | ∃ u v : Fin n, G.Adj u v ∧ (g u - g v).natAbs = d} ≤\n            Set.ncard {s : ℤ | ∃ u v : Fin n, G.Adj u v ∧ f u + f v = s}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-90d7df502b12b92b86b84e0f7455814c09d77a78",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the conjecture by requiring, for every injective integer sum labelling of a finite simple graph, an injective integer difference labelling with at most as many distinct edge values. The two minimum counts can be attained independently.",
+      "credit": "John Haslegrave stated the upper inequality independently in Section Five, Conjecture Five dot Three. J. Harrington, E. Henninger-Voss, K. Karhadkar, E. Robinson and T. W. H. Wong previously stated the upper inequality as part of their two-sided conjecture, as quoted in Haslegrave’s introduction.",
+      "motivation": "The two graph indices measure how few distinct edge values can be obtained from injective integer vertex labellings. The conjecture asks whether the minimum count of absolute differences is always bounded above by the minimum count of sums.",
+      "statement": "For a finite simple graph $G$ and an injective labelling $f\\colon V(G)\\to\\mathbb{Z}$, define the sets of distinct edge sums and absolute edge differences by\n$$\nS_G(f)=\\{f(u)+f(v)\\mid uv\\in E(G)\\},\\qquad\nD_G(f)=\\{\\lvert f(u)-f(v)\\rvert\\mid uv\\in E(G)\\}.\n$$\nThe sum index $\\operatorname{sum}(G)$ is the minimum of $\\lvert S_G(f)\\rvert$ over all injective integer vertex labellings. The difference index $\\operatorname{dif}(G)$ is the minimum of $\\lvert D_G(f)\\rvert$ over all such labellings. The two minima are taken independently.\n\nConjecture. For every finite simple graph $G$,\n$$\n\\operatorname{dif}(G)\\le \\operatorname{sum}(G).\n$$",
+      "title": "Haslegrave’s conjecture comparing the difference and sum indices of graphs"
+    },
+    "zh": {
+      "contribution": "目标将猜想写成标号计数的比较。对每个有限简单图及每个用于计算边和的整数单射标号，要求存在一个整数单射标号，使不同绝对边差的种数至多为该边和标号的不同边和种数。两类计数各自都能达到最小值。",
+      "credit": "约翰·哈斯尔格雷夫在第五节猜想五点三中单独提出这个上界。该上界先前出现在哈灵顿、亨宁格-沃斯、卡哈德卡尔、罗宾逊和王的双边猜想中，见哈斯尔格雷夫引言所引的原式。",
+      "motivation": "和指标和差指标分别衡量整数单射顶点标号所能得到的不同边和与不同绝对边差的最少种数。猜想询问对每个有限简单图，最少绝对边差种数是否总以最少边和种数为上界。",
+      "statement": "设 $G$ 是有限简单图，$f\\colon V(G)\\to\\mathbb{Z}$ 是单射顶点标号。定义边的端点标号之和与绝对差的取值集合\n$$\nS_G(f)=\\{f(u)+f(v)\\mid uv\\in E(G)\\},\\qquad\nD_G(f)=\\{\\lvert f(u)-f(v)\\rvert\\mid uv\\in E(G)\\}.\n$$\n和指标 $\\operatorname{sum}(G)$ 是 $\\lvert S_G(f)\\rvert$ 在所有整数单射顶点标号上的最小值。差指标 $\\operatorname{dif}(G)$ 是 $\\lvert D_G(f)\\rvert$ 在所有此类标号上的最小值。两个最小值分别求取。\n\n猜想。对每个有限简单图 $G$，都有\n$$\n\\operatorname{dif}(G)\\le \\operatorname{sum}(G).\n$$",
+      "title": "Haslegrave 关于图的差指标不超过和指标的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-204723-2BDB-GraphDifferenceIndexAtMostSumIndex",
+  "review_scope": {
+    "boundary_cases": "Order zero is allowed. Both edge-value sets are empty for an edgeless graph, and isolated vertices and multiple components are permitted.",
+    "correspondence": {
+      "conclusion": "The difference index is at most the sum index. The Lean inequality keeps the same weak direction with the difference count on the left.",
+      "correspondence": "A difference minimizer gives Lean’s witness for every admissible sum labelling under the conjecture. For the reverse implication, choose a sum minimizer and bound the difference minimum by the count of the resulting witness. Transport along a vertex bijection preserves both counts.",
+      "definitions": "The paper counts distinct sums and distinct absolute differences of endpoint labels on edges and minimizes the two counts independently over injective integer vertex labellings.",
+      "hypotheses": "The graph is finite and simple, and each labelling used in the comparison is an injection into the integers. Lean ranges over all finite orders and every simple graph at each order.",
+      "reviewer": "site-review-hQVbBfJHrOh7tQMtxggjs4ONVOlI6reXtLgEycmAV3I",
+      "scope": "The target covers the independent upper inequality stated by Haslegrave, including the trivial edgeless cases. The earlier two-sided conjecture is recorded for attribution, and the other numbered questions concern different quantities or quantifiers.",
+      "source_statement": "Haslegrave’s third arXiv version, Section Five on page nine, states the upper inequality for every graph as Conjecture Five dot Three. The finite simple graph context is fixed by the introduction on page one."
+    },
+    "dependencies": "The frozen target imports Mathlib for graph data, integers and set cardinality. Its correspondence uses a vertex bijection, absolute value symmetry, finiteness and well-ordering of natural counts.",
+    "domains": "Finite simple graphs are represented on finite initial segments of the natural numbers. Vertex labels and edge sums are integers, and absolute differences and cardinalities are natural numbers.",
+    "nonvacuity": "Vertex numbering supplies an admissible integer injection at each order. The counts are finite and the two nonempty sets of natural counts have attained minima.",
+    "preparer": "site-publication-90d7df502b12b92b86b84e0f7455814c09d77a78",
+    "reviewer": "site-review-hQVbBfJHrOh7tQMtxggjs4ONVOlI6reXtLgEycmAV3I",
+    "source_sha256": "969593ab02df92bbdd5aac8a7d66640320d805aae3de70ef6a32b5611a714e96",
+    "target_digest": "33627321e967a67925d7f4540baa5b582c24af801b5b6fb4be2df8c5b53c04f4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John Haslegrave"
+    ],
+    "locator": "Conjecture Five dot Three in Section Five on page nine of the third arXiv version.",
+    "path": "README.md",
+    "prior_credit": "John Haslegrave stated the upper inequality as a standalone conjecture. It had already appeared as the upper half of a two-sided conjecture by J. Harrington, E. Henninger-Voss, K. Karhadkar, E. Robinson and T. W. H. Wong. Haslegrave quotes that conjecture in the introduction.",
+    "revision": "90d7df502b12b92b86b84e0f7455814c09d77a78",
+    "sha256": "969593ab02df92bbdd5aac8a7d66640320d805aae3de70ef6a32b5611a714e96"
+  },
+  "source_digest": "969593ab02df92bbdd5aac8a7d66640320d805aae3de70ef6a32b5611a714e96",
+  "sources": {
+    "README.md": {
+      "sha256": "969593ab02df92bbdd5aac8a7d66640320d805aae3de70ef6a32b5611a714e96"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (f : Fin n → ℤ),\n    Function.Injective f →\n      ∃ g : Fin n → ℤ,\n        Function.Injective g ∧\n          Set.ncard {d : ℕ | ∃ u v : Fin n, G.Adj u v ∧ (g u - g v).natAbs = d} ≤\n            Set.ncard {s : ℤ | ∃ u v : Fin n, G.Adj u v ∧ f u + f v = s}\n",
+    "state": "preparing",
+    "target_digest": "33627321e967a67925d7f4540baa5b582c24af801b5b6fb4be2df8c5b53c04f4"
+  },
+  "target_id": "proposition"
+}
