@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-204723-2BDB-GraphDifferenceIndexAtMostSumIndex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G$ and an injective labelling $f\\colon V(G)\\to\\mathbb{Z}$, define the sets of distinct edge sums and absolute edge differences by\n$$\nS_G(f)=\\{f(u)+f(v)\\mid uv\\in E(G)\\},\\qquad\nD_G(f)=\\{\\lvert f(u)-f(v)\\rvert\\mid uv\\in E(G)\\}.\n$$\nThe sum index $\\operatorname{sum}(G)$ is the minimum of $\\lvert S_G(f)\\rvert$ over all injective integer vertex labellings. The difference index $\\operatorname{dif}(G)$ is the minimum of $\\lvert D_G(f)\\rvert$ over all such labellings. The two minima are taken independently.\n\nConjecture. For every finite simple graph $G$,\n$$\n\\operatorname{dif}(G)\\le \\operatorname{sum}(G).\n$$",
+          "title": "Haslegrave’s conjecture comparing the difference and sum indices of graphs",
+          "value": "The conjecture compares the least numbers of distinct edge differences and edge sums obtainable by integer vertex labellings of an arbitrary finite simple graph."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有限简单图，$f\\colon V(G)\\to\\mathbb{Z}$ 是单射顶点标号。定义边的端点标号之和与绝对差的取值集合\n$$\nS_G(f)=\\{f(u)+f(v)\\mid uv\\in E(G)\\},\\qquad\nD_G(f)=\\{\\lvert f(u)-f(v)\\rvert\\mid uv\\in E(G)\\}.\n$$\n和指标 $\\operatorname{sum}(G)$ 是 $\\lvert S_G(f)\\rvert$ 在所有整数单射顶点标号上的最小值。差指标 $\\operatorname{dif}(G)$ 是 $\\lvert D_G(f)\\rvert$ 在所有此类标号上的最小值。两个最小值分别求取。\n\n猜想。对每个有限简单图 $G$，都有\n$$\n\\operatorname{dif}(G)\\le \\operatorname{sum}(G).\n$$",
+          "title": "Haslegrave 关于图的差指标不超过和指标的猜想",
+          "value": "这个猜想比较任意有限简单图在整数单射顶点标号下所能达到的最少绝对边差种数与最少边和种数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John Haslegrave"
+        ],
+        "locator": "Conjecture Five dot Three in Section Five on page nine of the third arXiv version.",
+        "path": "README.md",
+        "prior_credit": "John Haslegrave stated the upper inequality as a standalone conjecture. It had already appeared as the upper half of a two-sided conjecture by J. Harrington, E. Henninger-Voss, K. Karhadkar, E. Robinson and T. W. H. Wong. Haslegrave quotes that conjecture in the introduction.",
+        "revision": "90d7df502b12b92b86b84e0f7455814c09d77a78",
+        "sha256": "969593ab02df92bbdd5aac8a7d66640320d805aae3de70ef6a32b5611a714e96"
+      },
+      "state": "preparing",
+      "target_digest": "33627321e967a67925d7f4540baa5b582c24af801b5b6fb4be2df8c5b53c04f4"
+    }
+  }
 }
