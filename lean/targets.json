@@ -24,6 +24,30 @@
           "value": "这个猜想比较任意有限简单图在整数单射顶点标号下所能达到的最少绝对边差种数与最少边和种数。"
         }
       },
+      "review": {
+        "boundary_cases": "Order zero is allowed. Both edge-value sets are empty for an edgeless graph, and isolated vertices and multiple components are permitted.",
+        "correspondence": {
+          "conclusion": "The difference index is at most the sum index. The Lean inequality keeps the same weak direction with the difference count on the left.",
+          "correspondence": "A difference minimizer gives Lean’s witness for every admissible sum labelling under the conjecture. For the reverse implication, choose a sum minimizer and bound the difference minimum by the count of the resulting witness. Transport along a vertex bijection preserves both counts.",
+          "definitions": "The paper counts distinct sums and distinct absolute differences of endpoint labels on edges and minimizes the two counts independently over injective integer vertex labellings.",
+          "hypotheses": "The graph is finite and simple, and each labelling used in the comparison is an injection into the integers. Lean ranges over all finite orders and every simple graph at each order.",
+          "reviewer": "site-review-hQVbBfJHrOh7tQMtxggjs4ONVOlI6reXtLgEycmAV3I",
+          "scope": "The target covers the independent upper inequality stated by Haslegrave, including the trivial edgeless cases. The earlier two-sided conjecture is recorded for attribution, and the other numbered questions concern different quantities or quantifiers.",
+          "source_statement": "Haslegrave’s third arXiv version, Section Five on page nine, states the upper inequality for every graph as Conjecture Five dot Three. The finite simple graph context is fixed by the introduction on page one."
+        },
+        "dependencies": "The frozen target imports Mathlib for graph data, integers and set cardinality. Its correspondence uses a vertex bijection, absolute value symmetry, finiteness and well-ordering of natural counts.",
+        "domains": "Finite simple graphs are represented on finite initial segments of the natural numbers. Vertex labels and edge sums are integers, and absolute differences and cardinalities are natural numbers.",
+        "evidence": {
+          "audit_sha256": "37231cf1922c1e1bd914d4bc0dacbfda57986068c4ddcd8d65d4b6393996779f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2c24d219715edd395a92dcc2d59f3b6a26efb838fff62172a5f8ad856fe07a27"
+        },
+        "nonvacuity": "Vertex numbering supplies an admissible integer injection at each order. The counts are finite and the two nonempty sets of natural counts have attained minima.",
+        "preparer": "site-publication-90d7df502b12b92b86b84e0f7455814c09d77a78",
+        "reviewer": "site-review-hQVbBfJHrOh7tQMtxggjs4ONVOlI6reXtLgEycmAV3I",
+        "source_sha256": "969593ab02df92bbdd5aac8a7d66640320d805aae3de70ef6a32b5611a714e96",
+        "target_digest": "33627321e967a67925d7f4540baa5b582c24af801b5b6fb4be2df8c5b53c04f4"
+      },
       "source": {
         "authors": [
           "John Haslegrave"
@@ -34,7 +58,7 @@
         "revision": "90d7df502b12b92b86b84e0f7455814c09d77a78",
         "sha256": "969593ab02df92bbdd5aac8a7d66640320d805aae3de70ef6a32b5611a714e96"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "33627321e967a67925d7f4540baa5b582c24af801b5b6fb4be2df8c5b53c04f4"
     }
   }
